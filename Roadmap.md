@@ -4,26 +4,29 @@ stanza at the top lists planned features and bugs that are being
 worked on.
 
 FUTURES
- - rpt: If a plugin's tables don't exist, omit that part of the report
-   to avoid crashing from trying to read a non-existent table
- - rpt: cv population not being counted right
- - cv: fix COS parsing error
+ - cv: Add config option reset_access_time. If this is True, before
+   hashcreate or hashverify, we will store the file's access time and
+   use touch to restore it after the hash operation. Otherwise, we
+   leave access time alone.
+ - cv: Multiple dimension support (add at least one by next time)
+ - cv: log reasons for skipping files so we can see them
+ - cv: tape id capture
  - Update CrawlDaemon.fire_plugins() to return value consistent with keep_going
    rather than reversed, and document what True and False return values mean in
    fire_plugins
  - Document the rpt plugin
- - Complete report in rpt output
- - Record MPRA events by time
- - Make mpra take small bites, handle only a few records at a time
+ - Tests for interactive commands and options
+ - Track the type of checksum stored for each file (hashlist -a <filename>)
+ - cv: Ability to select random file segments and checksum those
+ - management dashboard
  - Consolidated list of successful and failed operations (could be a view
    across multiple tables).
+ - DIVT-style plugin
  - Interactive crawl function for base64 encoding and decoding passwords.
- - Mechanism for archiving log files on the fly.
  - init.d support for hpssic
- - Command for copying checksums stored in UDA into HPSSIC database.
+ - Command for copying checksum (cv copy_checksums) s stored in UDA
+   into HPSSIC database.
  - TCC uses the CrawlDBI interface for DB2
- - Tests for util.epoch()
- - Integration with nosetests
  - Integration of nosetests and testhelp.LoggingTestSuite so that tests are
    logged to crawl_test.log
  - Document the exception limit config parameters
@@ -37,7 +40,24 @@ FUTURES
  - Interactive alert generation
  - Generic alert generation, so each plugin can be configured to generate
    alerts or not
- - Multiple dimension support
+ - Subscription-based e-mail reports in rpt. I.e., each interested
+   admin should be able to get report e-mails generated on their
+   desired schedule. So Stan may want a daily report while Quinn may
+   want one every hour.
+
+2014.0618
+ - mpra: Make mpra take small bites, handle only a few records at a time
+ - rpt: If a plugin's tables don't exist, omit that part of the report
+   to avoid crashing from trying to read a non-existent table
+ - rpt: cv population not being counted right
+ - cv: fix COS parsing error
+ - mpra: Look for/report expired purge locks
+ - mpra: Improved time marks and age handling for mpra reports
+ - rpt: Complete report in rpt output
+ - mpra: Record MPRA events by time
+ - Mechanism for archiving log files on the fly.
+ - Tests for util.epoch()
+ - Integration with nosetests
 
 2014.0604-0-gf6ee37d (devel, master)
  - rpt plugin
