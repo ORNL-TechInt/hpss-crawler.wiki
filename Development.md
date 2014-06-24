@@ -11,22 +11,23 @@ Basic daily work cycle: off devel
  03. test, generate distro, test distro
  04. once feature is ready, merge to devel
 
-Ready to do a release
+Start a release, once enough features are accumulated in devel
 
  10. git checkout devel
  11. git checkout -b release
- 12. make changes
- 13. test, practice distributing, test distribution, update
-      documentation, committing to branch release
+ 12. make changes to finalize the release: test, practice
+     distributing, test distribution, update documentation, committing
+     to branch release
+ 13. after each round of changes, 'git commit', 'git push'
 
-Release is ready in the 'release' branch
+Once release is ready in the 'release' branch
 
- 14.1. merge to devel 
- 14.2. merge to master
- 14.3. git tag -a <version>
- 14.4. generate official distro from master
- 14.5. deploy
- 14.6. git branch -d release
+ 14. merge to devel 
+ 14. merge to master
+ 14. git tag -a <version>
+ 14. generate official distro from master
+ 14. deploy
+ 14. git branch -d release
 
 Production has bug, need hotfix
 
