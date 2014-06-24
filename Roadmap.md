@@ -15,10 +15,13 @@ FUTURES
    rather than reversed, and document what True and False return values mean in
    fire_plugins
  - Document the rpt plugin
+ - tcc: in status report, show the cumulative total for files checked,
+   correct, and errors, not just the count since the last report
  - Tests for interactive commands and options
  - Track the type of checksum stored for each file (hashlist -a <filename>)
  - cv: Ability to select random file segments and checksum those
  - management dashboard
+ - proper memoization/caching where needed
  - Consolidated list of successful and failed operations (could be a view
    across multiple tables).
  - DIVT-style plugin
