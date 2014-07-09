@@ -8,9 +8,6 @@ FUTURES
    hashcreate or hashverify, we will store the file's access time and
    use touch to restore it after the hash operation. Otherwise, we
    leave access time alone.
- - cv: Multiple dimension support (add at least one by next time)
- - cv: log reasons for skipping files so we can see them
- - cv: tape id capture
  - Update CrawlDaemon.fire_plugins() to return value consistent with keep_going
    rather than reversed, and document what True and False return values mean in
    fire_plugins
@@ -49,6 +46,9 @@ FUTURES
 
 2014.0725
  - Interactive crawl function for base64 encoding and decoding passwords.
+ - cv: Multiple dimension support (add at least one by next time)
+ - cv: log reasons for skipping files so we can see them
+ - cv: tape id capture
  
 2014.0618  (devel, master)
  - mpra: Make mpra take small bites, handle only a few records at a time
