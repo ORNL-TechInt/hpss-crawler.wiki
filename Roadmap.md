@@ -25,7 +25,6 @@ FUTURES
  - Consolidated list of successful and failed operations (could be a view
    across multiple tables).
  - DIVT-style plugin
- - Interactive crawl function for base64 encoding and decoding passwords.
  - init.d support for hpssic
  - Command for copying checksum (cv copy_checksums) s stored in UDA
    into HPSSIC database.
@@ -48,7 +47,10 @@ FUTURES
    desired schedule. So Stan may want a daily report while Quinn may
    want one every hour.
 
-2014.0618
+2014.0725
+ - Interactive crawl function for base64 encoding and decoding passwords.
+ 
+2014.0618  (devel, master)
  - mpra: Make mpra take small bites, handle only a few records at a time
  - rpt: If a plugin's tables don't exist, omit that part of the report
    to avoid crashing from trying to read a non-existent table
@@ -62,7 +64,7 @@ FUTURES
  - Tests for util.epoch()
  - Integration with nosetests
 
-2014.0604-0-gf6ee37d (devel, master)
+2014.0604-0-gf6ee37d
  - rpt plugin
  - Quiet time support
  - Enforce INNODB storage engine in MySQL with autocommit turned on
