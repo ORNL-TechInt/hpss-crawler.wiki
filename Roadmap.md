@@ -128,6 +128,7 @@ FUTURES
 2013.0902-init
  - Empty repo. This is where the project started.
 
-<a name="cr">: Code Review (2014.06) Recommendations
+<a name="cr"></a>
+Code Review (2014.06) Recommendations
  - one
  - two
