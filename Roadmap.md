@@ -130,21 +130,17 @@ FUTURES
 
 <a name="cr"></a>
 Code Review (2014.06) Recommendations
- - Report name and sampsize in Dimension.__repr__()
-
+ (Numbers correspond with recommendations from the Code Review Report)
+ - Report name and sampsize in `Dimension.__repr__()` (1)
  - Rather than hardcoding umask on line 76 of daemon.py, allow user to
    control it through the config file. The current hardcoded value
    results in a pid file with permission 666, allowing anyone to
-   delete or change it.
-
+   delete or change it. (2)
  - CrawlDBI.py: typo on 359 and 695 comment Build and run the select
-   statement (should be delete)
-
- - CrawlDBI.py: Guard against the possibility of sql injection attacks.
-
- - hpss.py: self.xobj.logfile = open("hsi.out", 'a'). File is open and
-   never closed.
-
+   statement (should be delete) (3)
+ - CrawlDBI.py: Guard against the possibility of sql injection attacks. (4)
+ - hpss.py: self.xobj.logfile = open("hsi.out", 'a'). File is opened and
+   never closed. (5)
  - crawl.py: When orphan pid files are left behind (e.g., because of a
    machine crash or reboot), subsequent runs of the crawler should
    either report the full pid file path to make it easy to remove, or,
@@ -152,14 +148,39 @@ Code Review (2014.06) Recommendations
    go ahead and clean up itself (with a report written to the log
    file). We could require the admin to say 'crawl start --cleanup' to
    confirm that old pid files should be removed.
-
  - Connection issues
     - document that passwords in config files must be base64 encoded.
     - document that port numbers in config files must match listen
       port values on the server machine
     - remove hard coding of database names in mpra*.py -- all database
       names must be managed through the configuration
-
  - Alert.py: comment mentions AlertTest.py, which has been renamed test/test_Alert.py.
-
  - Document that Checkable.py is only called by the cv (checksum verifier) plugin.
+ - Document the operation and data used in Checkable.py:fdparse().
+ - crawl.cfg.sample -- database sections: Rename section 'db2' as
+   'hpss'. Rename section 'dbi' as 'crawler'.
+ - crawl.cfg.sample -- Document exitpath.
+ - crawl.cfg.sample -- Update the sample config file with a complete
+   set of allowed values and comments to explain them.
+ - In sample config, document 
+    - [DEFAULT] section
+    - [DEFAULT] root value
+    - [cv] dataroot value
+    - [di_alerts] (or remove)
+    - the difference between '[crawler] notify-e-mail', '[rpt]
+      recipients', and '[alerts] email'
+    - [dbi] dbtype (correct comment "# database type. Can be 'sqlite',
+      'mysql', or 'db2'" -- dbtype may not be "db2" in the [dbi] section )
+ - crawl.py (and other modules) use optparse. Python documentation
+   says optparse is deprecated in favor of argparse as of Python 2.7.
+   However, we want to stay compatible with Python 2.6 for now because
+   it's still in heavy use.
+ - crawl.py: piddir location should be in config file, not hardcoded.
+ - sys._getframe() is used. Could it be replaced by using the Python
+   inspect module?
+ - CrawlConfig.py: get_time(), get_size(): decide what should happen
+   if get_time() (or get_size()) is called on a non-time (or non-size)
+   configuration field and implement appropriate error handling.
+ - CrawlConfig.py:get_logger() -- Clarify the interface to
+   util.set_logger() so we don't have to delete arguments from
+   get_logger's inputs.
