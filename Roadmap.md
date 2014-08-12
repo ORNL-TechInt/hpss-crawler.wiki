@@ -130,5 +130,36 @@ FUTURES
 
 <a name="cr"></a>
 Code Review (2014.06) Recommendations
- - one
- - two
+ - Report name and sampsize in Dimension.__repr__()
+
+ - Rather than hardcoding umask on line 76 of daemon.py, allow user to
+   control it through the config file. The current hardcoded value
+   results in a pid file with permission 666, allowing anyone to
+   delete or change it.
+
+ - CrawlDBI.py: typo on 359 and 695 comment Build and run the select
+   statement (should be delete)
+
+ - CrawlDBI.py: Guard against the possibility of sql injection attacks.
+
+ - hpss.py: self.xobj.logfile = open("hsi.out", 'a'). File is open and
+   never closed.
+
+ - crawl.py: When orphan pid files are left behind (e.g., because of a
+   machine crash or reboot), subsequent runs of the crawler should
+   either report the full pid file path to make it easy to remove, or,
+   if the crawler can tell that the old process is no longer running,
+   go ahead and clean up itself (with a report written to the log
+   file). We could require the admin to say 'crawl start --cleanup' to
+   confirm that old pid files should be removed.
+
+ - Connection issues
+    - document that passwords in config files must be base64 encoded.
+    - document that port numbers in config files must match listen
+      port values on the server machine
+    - remove hard coding of database names in mpra*.py -- all database
+      names must be managed through the configuration
+
+ - Alert.py: comment mentions AlertTest.py, which has been renamed test/test_Alert.py.
+
+ - Document that Checkable.py is only called by the cv (checksum verifier) plugin.
