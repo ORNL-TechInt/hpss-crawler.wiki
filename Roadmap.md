@@ -4,6 +4,7 @@ stanza at the top lists planned features and bugs that are being
 worked on.
 
 FUTURES
+ - code review 2014.06: address recommendations from the [code review][Roadmap#cr]
  - cv: Add config option reset_access_time. If this is True, before
    hashcreate or hashverify, we will store the file's access time and
    use touch to restore it after the hash operation. Otherwise, we
@@ -126,3 +127,7 @@ FUTURES
 
 2013.0902-init
  - Empty repo. This is where the project started.
+
+[#cr]: Code Review (2014.06) Recommendations
+ - one
+ - two
