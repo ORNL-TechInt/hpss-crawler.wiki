@@ -130,33 +130,42 @@ FUTURES
 
 <a name="cr"></a>
 Code Review (2014.06) Recommendations
- (Numbers correspond with recommendations from the Code Review Report)
- - Report name and sampsize in `Dimension.__repr__()` (1)
- - Rather than hardcoding umask on line 76 of daemon.py, allow user to
+    (Numbers correspond with recommendations from the Code Review Report)
+ - (1) Report name and sampsize in `Dimension.__repr__()`
+ - (2) Rather than hardcoding umask on line 76 of daemon.py, allow user to
    control it through the config file. The current hardcoded value
    results in a pid file with permission 666, allowing anyone to
-   delete or change it. (2)
- - CrawlDBI.py: typo on 359 and 695 comment Build and run the select
-   statement (should be delete) (3)
- - CrawlDBI.py: Guard against the possibility of sql injection attacks. (4)
- - hpss.py: self.xobj.logfile = open("hsi.out", 'a'). File is opened and
-   never closed. (5)
- - crawl.py: When orphan pid files are left behind (e.g., because of a
+   delete or change it.
+ - (3) CrawlDBI.py: typo on 359 and 695 comment Build and run the select
+   statement (should be delete) 
+ - (4) CrawlDBI.py: Guard against the possibility of sql injection attacks. 
+ - (5) hpss.py: self.xobj.logfile = open("hsi.out", 'a'). File is opened and
+   never closed.
+ - (6) crawl.py: When orphan pid files are left behind (e.g., because of a
    machine crash or reboot), subsequent runs of the crawler should
    either report the full pid file path to make it easy to remove, or,
    if the crawler can tell that the old process is no longer running,
    go ahead and clean up itself (with a report written to the log
    file). We could require the admin to say 'crawl start --cleanup' to
    confirm that old pid files should be removed.
- - Connection issues
+ - (7) Connection issues
     - document that passwords in config files must be base64 encoded.
     - document that port numbers in config files must match listen
       port values on the server machine
     - remove hard coding of database names in mpra*.py -- all database
       names must be managed through the configuration
- - Alert.py: comment mentions AlertTest.py, which has been renamed test/test_Alert.py.
- - Document that Checkable.py is only called by the cv (checksum verifier) plugin.
- - Document the operation and data used in Checkable.py:fdparse().
+
+ - (8) Alert.py: comment mentions AlertTest.py, which has been renamed
+   test/test_Alert.py.
+ - (9.a) Document that Checkable.py is only called by the cv (checksum
+   verifier) plugin.
+ - (9.b) Add a field to table checkables to track whether the file's
+   checksum already existed or the crawler created it. This will be a
+   timestamp field. If it's 0, the checksum was already created when
+   the crawler first looked. Otherwise, the crawler will record the
+   current time when it creates the checksum.
+
+ - (10) Document the operation and data used in Checkable.py:fdparse().
  - crawl.cfg.sample -- database sections: Rename section 'db2' as
    'hpss'. Rename section 'dbi' as 'crawler'.
  - crawl.cfg.sample -- Document exitpath.
