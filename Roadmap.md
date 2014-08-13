@@ -154,7 +154,6 @@ Code Review (2014.06) Recommendations
       port values on the server machine
     - remove hard coding of database names in mpra*.py -- all database
       names must be managed through the configuration
-
  - (8) Alert.py: comment mentions AlertTest.py, which has been renamed
    test/test_Alert.py.
  - (9.a) Document that Checkable.py is only called by the cv (checksum
@@ -164,32 +163,92 @@ Code Review (2014.06) Recommendations
    timestamp field. If it's 0, the checksum was already created when
    the crawler first looked. Otherwise, the crawler will record the
    current time when it creates the checksum.
-
  - (10) Document the operation and data used in Checkable.py:fdparse().
- - crawl.cfg.sample -- database sections: Rename section 'db2' as
-   'hpss'. Rename section 'dbi' as 'crawler'.
- - crawl.cfg.sample -- Document exitpath.
- - crawl.cfg.sample -- Update the sample config file with a complete
+ - (11) crawl.cfg.sample -- database sections: Rename section 'db2' as
+   'dbi-hpss'. Rename section 'dbi' as 'dbi-crawler'.
+ - (12) crawl.cfg.sample -- Document exitpath.
+ - (13) crawl.cfg.sample -- Update the sample config file with a complete
    set of allowed values and comments to explain them.
- - In sample config, document 
+ - (14) In sample config, document 
     - [DEFAULT] section
     - [DEFAULT] root value
     - [cv] dataroot value
-    - [di_alerts] (or remove)
+    - `[di_alerts] (or remove)`
     - the difference between '[crawler] notify-e-mail', '[rpt]
       recipients', and '[alerts] email'
     - [dbi] dbtype (correct comment "# database type. Can be 'sqlite',
       'mysql', or 'db2'" -- dbtype may not be "db2" in the [dbi] section )
- - crawl.py (and other modules) use optparse. Python documentation
+ - (15) crawl.py (and other modules) use optparse. Python documentation
    says optparse is deprecated in favor of argparse as of Python 2.7.
    However, we want to stay compatible with Python 2.6 for now because
    it's still in heavy use.
- - crawl.py: piddir location should be in config file, not hardcoded.
- - sys._getframe() is used. Could it be replaced by using the Python
+ - (16) crawl.py: piddir location should be in config file, not hardcoded.
+ - (17) sys._getframe() is used. Could it be replaced by using the Python
    inspect module?
- - CrawlConfig.py: get_time(), get_size(): decide what should happen
+ - (18) CrawlConfig.py: get_time(), get_size(): decide what should happen
    if get_time() (or get_size()) is called on a non-time (or non-size)
    configuration field and implement appropriate error handling.
- - CrawlConfig.py:get_logger() -- Clarify the interface to
+ - (19) CrawlConfig.py:get_logger() -- Clarify the interface to
    util.set_logger() so we don't have to delete arguments from
    get_logger's inputs.
+ - (20.a) Always get tbl_prefix from the configuration, even for DB2 database,
+   rather than hardcoding the schema name as 'HPSS'.
+ - (20.b) Always require calls to CrawlDBI.DBI() to specify dbtype of either
+   "hpss" or "crawler" (currently the allowed values are "db2", or the
+   argument is omitted, indicating we should use "mysql" or "sqlite" as
+   specified by the [dbi] section of the config file. However, it would be
+   better to specify the purpose of the database rather than the specific
+   database engine), and as Vicky points out, it would be better to always
+   specify the dbtype rather than depending on an invisible default.
+ - (20.c) For CrawlDBI.DBI, when dbtype="hpss", also require dbname to be
+   specified. Allowed values will be "cfg" or "sub", which will be mapped to
+   "hcfg" and "hsubsys1" in the configuration.
+ - (20.d) Some sites have more than one subsystem. For those, there has to be
+   a way for the "sub" configuration option to map to multiple database names
+   (e.g., "subsys1", "subsys2", etc.)
+ - (20.e) Refactor the code in the CrawlDBI.DBI() constructor that sets cfg,
+   dbtype, dbname, and tbl_prefix to make it clearer.
+ - (20.f) Rename section "db2" to "dbi-hpss" (Note that in calls to
+   CrawlDBI.DBI(), dbtype will be "hpss" to access this configuration
+   section).
+ - (20.g) Rename section "dbi" to "dbi-crawl" (Note that in calls to
+   CrawlDBI.DBI(), dbtype will be "crawler" to access this configuration
+   section).
+ - (21) Make dbname required when dbtype="hpss". RESOLVED.
+ - (22) Same as item 3 -- correct comments on lines 359, 693 to describe the
+   routine accurately as "delete" rather than "select"
+ - (23) Add error handling in CrawlDBI.DBIsqlite.table_exists() for the case
+   where more than one row is found for a table.
+
+ - (24) In CrawlDBI.DBIdb2.insert() rather than sometimes preparing the
+        statement and sometimes using execute immediate, always do the prepare
+        step. This will allow the database to optimize the operation. This may
+        apply to mysql and sqlite as well.
+
+ - (25) Ensure all functions have a prolog describing what it does.
+
+ - (26) Remove hexstr(), hexstr_uq() from tcc_lib.py and make sure all the
+        callers use the version in CrawlDBI.py
+
+ - (27) Explanation that hashdelete is only called in unit tests. RESOLVED.
+
+ - (28) Document the hsi wrapper, any changes needed to it at install time,
+        and the fact that it may connect to the production HPSS system.
+
+ - (29) Elimiinate hardcoded host and subsystem names.
+
+ - (30) mpra.py.mpra_purge_recs does not appear to be working.
+
+ - (31) Use class DBIdb2 for db access in mpra_lib.py
+
+ - (32) mpra_lib.py:age -- Add a "bug 4172" flag that will disable checking of
+        purge records until bug 4172 is fixed. At that point, turning off or
+        removing the flag from the config file should allow purge record
+        checking again.
+
+ - (33) Eliminated hardcoded host and subsystem names
+
+ - (34) mpra_lib.py:age_report -- variable end could be None in an arithmetic
+        context, which will break stuff. Fix it.
+
+ - (35) 
