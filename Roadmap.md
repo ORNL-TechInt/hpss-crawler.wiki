@@ -131,16 +131,22 @@ FUTURES
 <a name="cr"></a>
 Code Review (2014.06) Recommendations
     (Numbers correspond with recommendations from the Code Review Report)
+
  - (1) Report name and sampsize in `Dimension.__repr__()`
+
  - (2) Rather than hardcoding umask on line 76 of daemon.py, allow user to
    control it through the config file. The current hardcoded value
    results in a pid file with permission 666, allowing anyone to
    delete or change it.
+
  - (3) CrawlDBI.py: typo on 359 and 695 comment Build and run the select
    statement (should be delete) 
+
  - (4) CrawlDBI.py: Guard against the possibility of sql injection attacks. 
+
  - (5) hpss.py: self.xobj.logfile = open("hsi.out", 'a'). File is opened and
    never closed.
+
  - (6) crawl.py: When orphan pid files are left behind (e.g., because of a
    machine crash or reboot), subsequent runs of the crawler should
    either report the full pid file path to make it easy to remove, or,
@@ -148,27 +154,36 @@ Code Review (2014.06) Recommendations
    go ahead and clean up itself (with a report written to the log
    file). We could require the admin to say 'crawl start --cleanup' to
    confirm that old pid files should be removed.
+
  - (7) Connection issues
     - document that passwords in config files must be base64 encoded.
     - document that port numbers in config files must match listen
       port values on the server machine
     - remove hard coding of database names in mpra*.py -- all database
       names must be managed through the configuration
+
  - (8) Alert.py: comment mentions AlertTest.py, which has been renamed
    test/test_Alert.py.
+
  - (9.a) Document that Checkable.py is only called by the cv (checksum
    verifier) plugin.
+
  - (9.b) Add a field to table checkables to track whether the file's
    checksum already existed or the crawler created it. This will be a
    timestamp field. If it's 0, the checksum was already created when
    the crawler first looked. Otherwise, the crawler will record the
    current time when it creates the checksum.
+
  - (10) Document the operation and data used in Checkable.py:fdparse().
+
  - (11) crawl.cfg.sample -- database sections: Rename section 'db2' as
    'dbi-hpss'. Rename section 'dbi' as 'dbi-crawler'.
+
  - (12) crawl.cfg.sample -- Document exitpath.
+
  - (13) crawl.cfg.sample -- Update the sample config file with a complete
    set of allowed values and comments to explain them.
+
  - (14) In sample config, document 
     - [DEFAULT] section
     - [DEFAULT] root value
@@ -178,21 +193,28 @@ Code Review (2014.06) Recommendations
       recipients', and '[alerts] email'
     - [dbi] dbtype (correct comment "# database type. Can be 'sqlite',
       'mysql', or 'db2'" -- dbtype may not be "db2" in the [dbi] section )
+
  - (15) crawl.py (and other modules) use optparse. Python documentation
    says optparse is deprecated in favor of argparse as of Python 2.7.
    However, we want to stay compatible with Python 2.6 for now because
    it's still in heavy use.
+
  - (16) crawl.py: piddir location should be in config file, not hardcoded.
+
  - (17) sys._getframe() is used. Could it be replaced by using the Python
    inspect module?
+
  - (18) CrawlConfig.py: get_time(), get_size(): decide what should happen
    if get_time() (or get_size()) is called on a non-time (or non-size)
    configuration field and implement appropriate error handling.
+
  - (19) CrawlConfig.py:get_logger() -- Clarify the interface to
    util.set_logger() so we don't have to delete arguments from
    get_logger's inputs.
+
  - (20.a) Always get tbl_prefix from the configuration, even for DB2 database,
    rather than hardcoding the schema name as 'HPSS'.
+
  - (20.b) Always require calls to CrawlDBI.DBI() to specify dbtype of either
    "hpss" or "crawler" (currently the allowed values are "db2", or the
    argument is omitted, indicating we should use "mysql" or "sqlite" as
@@ -200,23 +222,31 @@ Code Review (2014.06) Recommendations
    better to specify the purpose of the database rather than the specific
    database engine), and as Vicky points out, it would be better to always
    specify the dbtype rather than depending on an invisible default.
+
  - (20.c) For CrawlDBI.DBI, when dbtype="hpss", also require dbname to be
    specified. Allowed values will be "cfg" or "sub", which will be mapped to
    "hcfg" and "hsubsys1" in the configuration.
+
  - (20.d) Some sites have more than one subsystem. For those, there has to be
    a way for the "sub" configuration option to map to multiple database names
    (e.g., "subsys1", "subsys2", etc.)
+
  - (20.e) Refactor the code in the CrawlDBI.DBI() constructor that sets cfg,
    dbtype, dbname, and tbl_prefix to make it clearer.
+
  - (20.f) Rename section "db2" to "dbi-hpss" (Note that in calls to
    CrawlDBI.DBI(), dbtype will be "hpss" to access this configuration
    section).
+
  - (20.g) Rename section "dbi" to "dbi-crawl" (Note that in calls to
    CrawlDBI.DBI(), dbtype will be "crawler" to access this configuration
    section).
+
  - (21) Make dbname required when dbtype="hpss". RESOLVED.
+
  - (22) Same as item 3 -- correct comments on lines 359, 693 to describe the
    routine accurately as "delete" rather than "select"
+        
  - (23) Add error handling in CrawlDBI.DBIsqlite.table_exists() for the case
    where more than one row is found for a table.
 
@@ -246,9 +276,62 @@ Code Review (2014.06) Recommendations
         removing the flag from the config file should allow purge record
         checking again.
 
- - (33) Eliminated hardcoded host and subsystem names
+ - (33) Eliminate hardcoded host and subsystem names in mpra_lib.py
 
  - (34) mpra_lib.py:age_report -- variable end could be None in an arithmetic
         context, which will break stuff. Fix it.
 
- - (35) 
+ - (35) Document the crawler database schema
+
+ - (36) mpra_lib.py:xplocks -- Eliminate hardcoded host and subsystem names
+
+ - (37) mpra_lib.py:xplocks -- lock_duration should come from HPSS table
+        HPSS.PURGEPOL as a number of minutes
+
+ - (38) In the Reference Manual, explain ibm-db, pip, and the purpose of each
+        step in the install instructions.
+
+ - (39) Bring the RefMan up to date with regard to all the subfunctions of the
+        interactive tools.
+
+ - (40) Eliminate tccp_sql() in tcc.py. Make tcc and mpra use DBIdb2 rather
+        than rolling their own db access. Eliminate function query().
+
+ - (41) In tcc.py, make tccp_bfid, tccp_bfts, tccp_selbf work properly,
+        eliminate the --db option. The specific db name should come from the
+        configuration.
+
+ - (42) Eliminate references to ibm_db_dbi or document it.
+
+ - (43) Push tcc.py:copies_by_file() down into tcc_lib.py.
+
+ - (44) Remove tcc.py:hpss_password()
+
+ - (45) Remove tcc.py:hpss_userpass()
+
+ - (46) Comment LoggingTestSuite, and get test logging working. I think I may
+        be able to make test logging work by overriding TestResult.stopTest().
+
+ - (47) In testhelp.py, deprecate expectVSgot() in favor of
+        HelpedTestCase.expected() (however, expected() will need some beefing
+        up to handle lists as well as strings.
+
+ - (48) Move touch() and write_file() to util.py and make sure all the callers
+        use the right ones.
+
+ - (49) Document util.py:line_quote() with the information that print()
+        provides a final newline so the routine itself doesn't have to.
+
+ - (50) Update util.py:setup_logging() to treat the list of file handlers like
+        a list rather than assuming the handler we need to destroy is always
+        in the 0th element.
+
+ - (51) Corrent the function prologs for
+        plugins/tcc_plugin.py:{get_next_nsobj_id|record_check_ids} -- the
+        first says that it creates the table if needed but it doesn't.
+        record_check_ids() does.
+
+ - (52) RESOLVED -- question about wrapping of nsobject ids
+
+ - (53) Eliminate hardcoding
+
