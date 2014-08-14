@@ -242,7 +242,7 @@ Code Review (2014.06) Recommendations
    CrawlDBI.DBI(), dbtype will be "crawler" to access this configuration
    section).
 
- - (21) Make dbname required when dbtype="hpss". RESOLVED.
+ - (21) RESOLVED -- Make dbname required when dbtype="hpss". 
 
  - (22) Same as item 3 -- correct comments on lines 359, 693 to describe the
    routine accurately as "delete" rather than "select"
@@ -260,7 +260,7 @@ Code Review (2014.06) Recommendations
  - (26) Remove hexstr(), hexstr_uq() from tcc_lib.py and make sure all the
         callers use the version in CrawlDBI.py
 
- - (27) Explanation that hashdelete is only called in unit tests. RESOLVED.
+ - (27) RESOLVED -- Explanation that hashdelete is only called in unit tests.
 
  - (28) Document the hsi wrapper, any changes needed to it at install time,
         and the fact that it may connect to the production HPSS system.
