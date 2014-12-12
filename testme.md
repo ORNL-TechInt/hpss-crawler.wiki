@@ -6,11 +6,12 @@ worked on.
 FUTURES
 ```python
 
- '- code review 2014.06: address recommendations from the [code
- review](https://github.com/ORNL-TechInt/hpss-crawler/wiki/Roadmap#cr)'
+ """
+ - code review 2014.06: address recommendations from the [code
+ review](https://github.com/ORNL-TechInt/hpss-crawler/wiki/Roadmap#cr)
 
- '- Tests for interactive commands and options'
- '- Document the rpt plugin'
+ - Tests for interactive commands and options
+ - Document the rpt plugin
  - 'tcc: in status report, show the cumulative total for files checked,
     correct, and errors, not just the count since the last report'
  - Track the type of checksum stored for each file (hashlist -a <filename>)
@@ -37,6 +38,7 @@ FUTURES
    admin should be able to get report e-mails generated on their
    desired schedule. So Stan may want a daily report while Quinn may
    want one every hour.
+ """
 
 2014.1211
  - cv: Add config option reset_access_time. If this is True, before
