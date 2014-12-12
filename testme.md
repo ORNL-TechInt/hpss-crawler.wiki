@@ -41,35 +41,35 @@ FUTURES
  """
 
 2014.1211
- - cv: Add config option reset_access_time. If this is True, before
-   hashcreate or hashverify, we will store the file's access time and
-   use touch to restore it after the hash operation. Otherwise, we
-   leave access time alone.
- - proper memoization/caching where needed
- - TCC uses the CrawlDBI interface for DB2
- - Integration of nosetests and testhelp.LoggingTestSuite so that
-   tests are logged to crawl_test.log. (At this point, we are using
-   py.test in preference to nose, however, we have implemented test
-   logging so we are storing a record of test outcomes each time tests
-   are run.)
- - (3) CrawlDBI.py: typo on 359 and 695 comment Build and run the select
-   statement (should be delete) 
- - (7) Connection issues: remove hard coding of database names in
-   mpra*.py -- all database names must be handled through the configuration
- - (10) Document the operation and data used in Checkable.py:fdparse().
- - (11) crawl.cfg.sample -- database sections: Rename section 'db2' as
-   'dbi-hpss'. Rename section 'dbi' as 'dbi-crawler'.
- - (12) crawl.cfg.sample -- Document exitpath.
- - (20.b) Always require calls to CrawlDBI.DBI() to specify dbtype of either
-   "hpss" or "crawler" (currently the allowed values are "db2", or the
-   argument is omitted, indicating we should use "mysql" or "sqlite" as
-   specified by the [dbi] section of the config file. However, it would be
-   better to specify the purpose of the database rather than the specific
-   database engine), and as Vicky points out, it would be better to always
-   specify the dbtype rather than depending on an invisible default.
- - (20.c) For CrawlDBI.DBI, when dbtype="hpss", also require dbname to be
-   specified. Allowed values will be "cfg" or "sub", which will be mapped to
-   "hcfg" and "hsubsys1" in the configuration.
+ # - cv: Add config option reset_access_time. If this is True, before
+ #   hashcreate or hashverify, we will store the file's access time and
+ #   use touch to restore it after the hash operation. Otherwise, we
+ #   leave access time alone.
+ # - proper memoization/caching where needed
+ # - TCC uses the CrawlDBI interface for DB2
+ # - Integration of nosetests and testhelp.LoggingTestSuite so that
+ #   tests are logged to crawl_test.log. (At this point, we are using
+ #   py.test in preference to nose, however, we have implemented test
+ #   logging so we are storing a record of test outcomes each time tests
+ #   are run.)
+ # - (3) CrawlDBI.py: typo on 359 and 695 comment Build and run the select
+ #   statement (should be delete) 
+ # - (7) Connection issues: remove hard coding of database names in
+ #   mpra*.py -- all database names must be handled through the configuration
+ # - (10) Document the operation and data used in Checkable.py:fdparse().
+ # - (11) crawl.cfg.sample -- database sections: Rename section 'db2' as
+ #   'dbi-hpss'. Rename section 'dbi' as 'dbi-crawler'.
+ # - (12) crawl.cfg.sample -- Document exitpath.
+ # - (20.b) Always require calls to CrawlDBI.DBI() to specify dbtype of either
+ #   "hpss" or "crawler" (currently the allowed values are "db2", or the
+ #   argument is omitted, indicating we should use "mysql" or "sqlite" as
+ #   specified by the [dbi] section of the config file. However, it would be
+ #   better to specify the purpose of the database rather than the specific
+ #   database engine), and as Vicky points out, it would be better to always
+ #   specify the dbtype rather than depending on an invisible default.
+ # - (20.c) For CrawlDBI.DBI, when dbtype="hpss", also require dbname to be
+ #   specified. Allowed values will be "cfg" or "sub", which will be mapped to
+ #   "hcfg" and "hsubsys1" in the configuration.
 
 2014.0725
  - Interactive crawl function for base64 encoding and decoding passwords.
