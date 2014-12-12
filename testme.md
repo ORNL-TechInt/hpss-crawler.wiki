@@ -4,27 +4,15 @@ stanza at the top lists planned features and bugs that are being
 worked on.
 
 FUTURES
-```ruby
+```python
 
  '- code review 2014.06: address recommendations from the [code
  review](https://github.com/ORNL-TechInt/hpss-crawler/wiki/Roadmap#cr)'
 
  '- Tests for interactive commands and options'
-```
-
-```css
- - Document the rpt plugin
-```
-```python
-# - tcc: in status report, show the cumulative total for files checked,
-#   correct, and errors, not just the count since the last report
-
-' - this is quoted'
-
-this is naked code
-foo = bar
-keywords: from while if 
-```
+ '- Document the rpt plugin'
+ - 'tcc: in status report, show the cumulative total for files checked,
+    correct, and errors, not just the count since the last report'
  - Track the type of checksum stored for each file (hashlist -a <filename>)
  - cv: Ability to select random file segments and checksum those
  - management dashboard
@@ -378,3 +366,4 @@ Code Review (2014.06) Recommendations
 
  - (53) Eliminate hardcoding
 
+```
