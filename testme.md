@@ -16,8 +16,8 @@ FUTURES
  - Document the rpt plugin
 ```
 ```c
-/* - tcc: in status report, show the cumulative total for files checked,
-   correct, and errors, not just the count since the last report */
+// - tcc: in status report, show the cumulative total for files checked,
+//   correct, and errors, not just the count since the last report
 ```
  - Track the type of checksum stored for each file (hashlist -a <filename>)
  - cv: Ability to select random file segments and checksum those
