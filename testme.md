@@ -72,105 +72,105 @@ FUTURES
  #   "hcfg" and "hsubsys1" in the configuration.
 
 2014.0725
- - Interactive crawl function for base64 encoding and decoding passwords.
- - cv: Multiple dimension support (add at least one by next time)
- - cv: log reasons for skipping files so we can see them
- - cv: tape id capture
- - Update CrawlDaemon.fire_plugins() to return value consistent with keep_going
-   rather than reversed, and document what True and False return values mean in
-   fire_plugins
+ # - Interactive crawl function for base64 encoding and decoding passwords.
+ # - cv: Multiple dimension support (add at least one by next time)
+ # - cv: log reasons for skipping files so we can see them
+ # - cv: tape id capture
+ # - Update CrawlDaemon.fire_plugins() to return value consistent with keep_going
+ #   rather than reversed, and document what True and False return values mean in
+ #   fire_plugins
  
 2014.0618  (devel, master)
- - mpra: Make mpra take small bites, handle only a few records at a time
- - rpt: If a plugin's tables don't exist, omit that part of the report
-   to avoid crashing from trying to read a non-existent table
- - rpt: cv population not being counted right
- - cv: fix COS parsing error
- - mpra: Look for/report expired purge locks
- - mpra: Improved time marks and age handling for mpra reports
- - rpt: Complete report in rpt output
- - mpra: Record MPRA events by time
- - Mechanism for archiving log files on the fly.
- - Tests for util.epoch()
- - Integration with nosetests
+ # - mpra: Make mpra take small bites, handle only a few records at a time
+ # - rpt: If a plugin's tables don't exist, omit that part of the report
+ #   to avoid crashing from trying to read a non-existent table
+ # - rpt: cv population not being counted right
+ # - cv: fix COS parsing error
+ # - mpra: Look for/report expired purge locks
+ # - mpra: Improved time marks and age handling for mpra reports
+ # - rpt: Complete report in rpt output
+ # - mpra: Record MPRA events by time
+ # - Mechanism for archiving log files on the fly.
+ # - Tests for util.epoch()
+ # - Integration with nosetests
 
 2014.0604-0-gf6ee37d
- - rpt plugin
- - Quiet time support
- - Enforce INNODB storage engine in MySQL with autocommit turned on
- - Compatibility with nosetests
- - Record TCC events by time
- - KEEPFILES environment variable
+ # - rpt plugin
+ # - Quiet time support
+ # - Enforce INNODB storage engine in MySQL with autocommit turned on
+ # - Compatibility with nosetests
+ # - Record TCC events by time
+ # - KEEPFILES environment variable
 
 2014.0415-5-g5616371
- - Exception limit configuration parameters (give_up_yet())
- - Simplified exception tests ("except AssertionError" not needed)
+ # - Exception limit configuration parameters (give_up_yet())
+ # - Simplified exception tests ("except AssertionError" not needed)
 
 2014.0411-0-g243602d
- - Unified source file naming/architectural refactoring
- - Tolerate empty pid file
- - Common simplug routine in crawl_lib.py
- - crawl_setup script to initialize symlinks to the interactive commands
+ # - Unified source file naming/architectural refactoring
+ # - Tolerate empty pid file
+ # - Common simplug routine in crawl_lib.py
+ # - crawl_setup script to initialize symlinks to the interactive commands
 
 2014.0409-0-g2dcaf6e
- - Logging managed in CrawlConfig rather than util, with tests
- - tcc: Periodic check of max nsobject id in DB2
- - tcc: Plugin simulation routine
+ # - Logging managed in CrawlConfig rather than util, with tests
+ # - tcc: Periodic check of max nsobject id in DB2
+ # - tcc: Plugin simulation routine
 
 2014.0403-0-g10151e5
- - Migration/Purge Record Ager (mpra) plugin
- - Allow multiple data roots
- - Consolidated and contextified pid file, with tests for make_pidfile()
- - Better detection and handling of hsi errors
- - TCC handles just a few records at a time
- - New configuration section [env], with tests
- - CrawlConfig.to_seconds() (tests?)
- - DB2 support in CrawlDBI, with tests
- - util.hostname(), with tests
- - util.ymdhms() and util.epoch()
+ # - Migration/Purge Record Ager (mpra) plugin
+ # - Allow multiple data roots
+ # - Consolidated and contextified pid file, with tests for make_pidfile()
+ # - Better detection and handling of hsi errors
+ # - TCC handles just a few records at a time
+ # - New configuration section [env], with tests
+ # - CrawlConfig.to_seconds() (tests?)
+ # - DB2 support in CrawlDBI, with tests
+ # - util.hostname(), with tests
+ # - util.ymdhms() and util.epoch()
 
 2014.0212-0-g60a5ebb
- - Checkable objects can be dirty (i.e., have been changed since being loaded
-   from the db) and in_db (or not)
- - Failure tracking in cv
- - Groupby support in CrawlDBI.select(), with tests
- - Complain about quoted placeholders in SQL statements, with test
- - cvtool added
- - customized hsi launch script
- - tcc: add zreport
+ # - Checkable objects can be dirty (i.e., have been changed since being loaded
+ #   from the db) and in_db (or not)
+ # - Failure tracking in cv
+ # - Groupby support in CrawlDBI.select(), with tests
+ # - Complain about quoted placeholders in SQL statements, with test
+ # - cvtool added
+ # - customized hsi launch script
+ # - tcc: add zreport
 
 2014.0131-deploy
- - Alerts (log, e-mail, external program)
- - Checksum Verifier (cv) plugin
- - Configuration support
- - Database interfaces (sqlite, mysql)
- - Plugin support
- - Dimension class
- - Documentation: README, Reference Manual, User Guide
- - Sample configuration
- - Environment setup
- - Monkey-patch-based testing for e-mail Alerts
- - Support for hsi
- - Tape Copy Checker (tcc) plugin
- - Unit tests
+ # - Alerts (log, e-mail, external program)
+ # - Checksum Verifier (cv) plugin
+ # - Configuration support
+ # - Database interfaces (sqlite, mysql)
+ # - Plugin support
+ # - Dimension class
+ # - Documentation: README, Reference Manual, User Guide
+ # - Sample configuration
+ # - Environment setup
+ # - Monkey-patch-based testing for e-mail Alerts
+ # - Support for hsi
+ # - Tape Copy Checker (tcc) plugin
+ # - Unit tests
 
 2013.0902-init
- - Empty repo. This is where the project started.
+ # - Empty repo. This is where the project started.
 
 <a name="cr"></a>
 Code Review (2014.06) Recommendations
     (Numbers correspond with recommendations from the Code Review Report)
-
+"""
  - (1) Report name and sampsize in `Dimension.__repr__()`
 
  - (2) Rather than hardcoding umask on line 76 of daemon.py, allow user to
    control it through the config file. The current hardcoded value
    results in a pid file with permission 666, allowing anyone to
    delete or change it.
-
- - (3) CrawlDBI.py: typo on 359 and 695 comment Build and run the select
-   statement (should be delete) [DONE]
-
+"""
+# - (3) CrawlDBI.py: typo on 359 and 695 comment Build and run the select
+#   statement (should be delete) [DONE]
+"""
  - (4) CrawlDBI.py: Guard against the possibility of sql injection attacks. 
 
  - (5) hpss.py: self.xobj.logfile = open("hsi.out", 'a'). File is opened and
@@ -183,14 +183,14 @@ Code Review (2014.06) Recommendations
    go ahead and clean up itself (with a report written to the log
    file). We could require the admin to say 'crawl start --cleanup' to
    confirm that old pid files should be removed.
-
- - (7) Connection issues
-    - document that passwords in config files must be base64 encoded.
-    - document that port numbers in config files must match listen
-      port values on the server machine
-    - remove hard coding of database names in mpra*.py -- all database
-      names must be managed through the configuration [DONE]
-
+"""
+ # - (7) Connection issues
+ #    - document that passwords in config files must be base64 encoded.
+ #    - document that port numbers in config files must match listen
+ #      port values on the server machine
+ #    - remove hard coding of database names in mpra*.py -- all database
+ #      names must be managed through the configuration [DONE]
+"""
  - (8) Alert.py: comment mentions AlertTest.py, which has been renamed
    test/test_Alert.py.
 
@@ -202,15 +202,15 @@ Code Review (2014.06) Recommendations
    timestamp field. If it's 0, the checksum was already created when
    the crawler first looked. Otherwise, the crawler will record the
    current time when it creates the checksum.
+"""
+ # - (10) Document the operation and data used in
+ #   Checkable.py:fdparse(). [DONE]
 
- - (10) Document the operation and data used in
-   Checkable.py:fdparse(). [DONE]
-
- - (11) crawl.cfg.sample -- database sections: Rename section 'db2' as
-   'dbi-hpss'. Rename section 'dbi' as 'dbi-crawler'. [DONE]
-
- - (12) crawl.cfg.sample -- Document exitpath. [DONE]
-
+ # - (11) crawl.cfg.sample -- database sections: Rename section 'db2' as
+ #   'dbi-hpss'. Rename section 'dbi' as 'dbi-crawler'. [DONE]
+ # 
+ # - (12) crawl.cfg.sample -- Document exitpath. [DONE]
+"""
  - (13) crawl.cfg.sample -- Update the sample config file with a complete
    set of allowed values and comments to explain them.
 
@@ -245,48 +245,46 @@ Code Review (2014.06) Recommendations
  - (20.a) Always get tbl_prefix from the configuration, even for DB2
    database, rather than hardcoding the schema name as 'HPSS' (in
    CrawlDBI.py, tcc_lib.py).
-
- - (20.b) Always require calls to CrawlDBI.DBI() to specify dbtype of either
-   "hpss" or "crawler" (currently the allowed values are "db2", or the
-   argument is omitted, indicating we should use "mysql" or "sqlite" as
-   specified by the [dbi] section of the config file. However, it would be
-   better to specify the purpose of the database rather than the specific
-   database engine), and as Vicky points out, it would be better to always
-   specify the dbtype rather than depending on an invisible default. [DONE]
-
-```html
- - (20.c) For CrawlDBI.DBI, when dbtype="hpss", also require dbname to be
-   specified. Allowed values will be "cfg" or "sub", which will be mapped to
-   "hcfg" and "hsubsys1" in the configuration. [DONE]
-```
-
+"""
+#  - (20.b) Always require calls to CrawlDBI.DBI() to specify dbtype of either
+#    "hpss" or "crawler" (currently the allowed values are "db2", or the
+#    argument is omitted, indicating we should use "mysql" or "sqlite" as
+#    specified by the [dbi] section of the config file. However, it would be
+#    better to specify the purpose of the database rather than the specific
+#    database engine), and as Vicky points out, it would be better to always
+#    specify the dbtype rather than depending on an invisible default. [DONE]
+# 
+#  - (20.c) For CrawlDBI.DBI, when dbtype="hpss", also require dbname to be
+#    specified. Allowed values will be "cfg" or "sub", which will be mapped to
+#    "hcfg" and "hsubsys1" in the configuration. [DONE]
+"""
  - (20.d) Some sites have more than one subsystem. For those, there has to be
    a way for the "sub" configuration option to map to multiple database names
    (e.g., "subsys1", "subsys2", etc.)
+"""
+ # - (20.e) Refactor the code in the CrawlDBI.DBI() constructor that sets cfg,
+ #   dbtype, dbname, and tbl_prefix to make it clearer.
 
- - (20.e) Refactor the code in the CrawlDBI.DBI() constructor that sets cfg,
-   dbtype, dbname, and tbl_prefix to make it clearer.
-
- - (20.f) Rename section "db2" to "dbi-hpss" (Note that in calls to
-   CrawlDBI.DBI(), dbtype will be "hpss" to access this configuration
-   section).
-
- - (20.g) Rename section "dbi" to "dbi-crawl" (Note that in calls to
-   CrawlDBI.DBI(), dbtype will be "crawler" to access this configuration
-   section).
-
- - (21) RESOLVED -- Make dbname required when dbtype="hpss". 
-
- - (22) Same as item 3 -- correct comments on lines 359, 693 to describe the
-   routine accurately as "delete" rather than "select"
+ # - (20.f) Rename section "db2" to "dbi-hpss" (Note that in calls to
+ #   CrawlDBI.DBI(), dbtype will be "hpss" to access this configuration
+ #   section).
+ # 
+ # - (20.g) Rename section "dbi" to "dbi-crawl" (Note that in calls to
+ #   CrawlDBI.DBI(), dbtype will be "crawler" to access this configuration
+ #   section).
+ # 
+ # - (21) RESOLVED -- Make dbname required when dbtype="hpss". 
+ # 
+ # - (22) Same as item 3 -- correct comments on lines 359, 693 to describe the
+ #   routine accurately as "delete" rather than "select"
         
- - (23) Add error handling in CrawlDBI.DBIsqlite.table_exists() for the case
-   where more than one row is found for a table.
+ # - (23) Add error handling in CrawlDBI.DBIsqlite.table_exists() for the case
+ #   where more than one row is found for a table.
 
- - (24) In CrawlDBI.DBIdb2.insert() rather than sometimes preparing the
-        statement and sometimes using execute immediate, always do the prepare
-        step. This will allow the database to optimize the operation. This may
-        apply to mysql and sqlite as well.
+ # - (24) In CrawlDBI.DBIdb2.insert() rather than sometimes preparing the
+ #        statement and sometimes using execute immediate, always do the prepare
+ #        step. This will allow the database to optimize the operation. This may
+ #        apply to mysql and sqlite as well.
 
  - (25) Ensure all functions have a prolog describing what it does.
 
