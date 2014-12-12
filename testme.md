@@ -20,6 +20,10 @@ FUTURES
 #   correct, and errors, not just the count since the last report
 
 ' - this is quoted'
+
+this is naked code
+foo = bar
+keywords: from while if 
 ```
  - Track the type of checksum stored for each file (hashlist -a <filename>)
  - cv: Ability to select random file segments and checksum those
