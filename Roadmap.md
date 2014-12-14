@@ -87,10 +87,10 @@ FUTURES
  - [+] 46) Comment LoggingTestSuite, and get test logging working. I think I may
            be able to make test logging work by overriding TestResult.stopTest().
 
-           Class LoggingTestSuite was superceded by functionality in py.test,
-           which made logging much simpler
+  Class LoggingTestSuite was superceded by functionality in py.test,
+  which made logging much simpler
 
-           [fixed in 2014.1112]
+  [fixed in 2014.1112]
 
 
 2014.1009
