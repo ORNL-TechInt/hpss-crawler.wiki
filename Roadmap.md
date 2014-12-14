@@ -75,9 +75,9 @@ FUTURES
  - [+] Integration of nosetests and testhelp.LoggingTestSuite so that
    tests are logged to crawl_test.log. 
 
-...At this point, we are using py.test in preference to nose. py.test
-...functionality makes it straight-forward and simple to implement
-...test logging.
+   At this point, we are using py.test in preference to nose. py.test
+   functionality makes it straight-forward and simple to implement
+   test logging.
 
  - [+] 47) In testhelp.py, deprecate expectVSgot() in favor of
           HelpedTestCase.expected() (however, expected() will need some beefing
@@ -85,12 +85,12 @@ FUTURES
 
 2014.1112
  - [+] 46) Comment LoggingTestSuite, and get test logging working. I think I may
-          be able to make test logging work by overriding TestResult.stopTest().
+           be able to make test logging work by overriding TestResult.stopTest().
 
-....Class LoggingTestSuite was superceded by functionality in py.test,
-....which made logging much simpler
+           Class LoggingTestSuite was superceded by functionality in py.test,
+           which made logging much simpler
 
-....[fixed in 2014.1112]
+           [fixed in 2014.1112]
 
 
 2014.1009
@@ -370,9 +370,10 @@ Code Review (2014.06) Recommendations
  - [+] 15) crawl.py (and other modules) use optparse. Python documentation
    says optparse is deprecated in favor of argparse as of Python 2.7.
 
-.....The reason for continuing to use optparse is because we want to stay
-.....compatible with Python 2.6 for now because it's still in heavy use.
-.....Python 2.6 is the one yum installs by default on our Linux boxes.
+   The reason for continuing to use optparse is because we want to
+   stay compatible with Python 2.6 for now because it's still in heavy
+   use. Python 2.6 is the one yum installs by default on our Linux
+   boxes.
 
  - [-] 16) crawl.py: piddir location should be in config file, not hardcoded.
 
@@ -497,10 +498,10 @@ Code Review (2014.06) Recommendations
  - [+] 46) Comment LoggingTestSuite, and get test logging working. I think I may
           be able to make test logging work by overriding TestResult.stopTest().
 
-....Class LoggingTestSuite was superceded by functionality in py.test,
-....which made logging much simpler
+          Class LoggingTestSuite was superceded by functionality in py.test,
+          which made logging much simpler
 
-....[fixed in 2014.1112]
+          [fixed in 2014.1112]
 
  - [+] 47) In testhelp.py, deprecate expectVSgot() in favor of
           HelpedTestCase.expected() (however, expected() will need some beefing
