@@ -1,15 +1,33 @@
-This page lists the tags on the hpss-crawler project and the features
-associated with each one in revers chronological order. The FUTURES
-stanza at the top lists planned features and bugs that are being
-worked on.
+This page lists the tags (releases) on the hpss-crawler project and
+the features associated with each one in reverse chronological order.
+The FUTURES stanza at the top lists planned features and bugs that are
+being worked on.
+
+At the end of this file is a list of items from a code review
+conducted in the summer of 2014.
+
+```python
+"""
+Pending items that need attention are red.
+"""
+#
+# Completed items are gray.
+#
+```
+
 
 FUTURES
 ```python
 """
- - code review 2014.06: address recommendations from the [code review](https://github.com/ORNL-TechInt/hpss-crawler/wiki/Roadmap#cr)
+
+ - code review 2014.06: address recommendations from the [code review](#cr)
+
  - Document the rpt plugin
- - tcc: in status report, show the cumulative total for files checked,
-   correct, and errors, not just the count since the last report
+
+ - tcc: in status report, show the cumulative total for files
+   checked, correct, and errors, not just the count since the last
+   report
+
  - Tests for interactive commands and options
  - Track the type of checksum stored for each file (hashlist -a <filename>)
  - cv: Ability to select random file segments and checksum those
