@@ -6,8 +6,8 @@ being worked on.
 At the end of this file is a list of items from a code review
 conducted in the summer of 2014.
 
-Pending items are marked with a hyphen [-].
-Completed items are marked with a plus [+].
+ - [-] Pending items are marked with a hyphen - (like this entry).
+ - [+] Completed items are marked with a plus + (like this entry).
 
 
 FUTURES
@@ -25,7 +25,7 @@ FUTURES
 
  - [-] cv: Ability to select random file segments and checksum those
 
- - [-] management dashboard
+ - [-] management dashboard: ability to issue queries
 
  - [-] Consolidated list of successful and failed operations (could be a view
    across multiple tables).
@@ -83,6 +83,9 @@ FUTURES
           HelpedTestCase.expected() (however, expected() will need some beefing
           up to handle lists as well as strings. [fixed in 2014.1211]
 
+ - [+] Consolidated list of successful and failed operations (history table).
+
+
 2014.1112
  - [+] 46) Comment LoggingTestSuite, and get test logging working. I think I may
            be able to make test logging work by overriding TestResult.stopTest().
@@ -92,6 +95,7 @@ FUTURES
 
   [fixed in 2014.1112]
 
+ - [+] Management dashboard started. Basic statistics reports.
 
 2014.1009
  - [+] (12) crawl.cfg.sample -- Document exitpath. [fixed in 2014.1009]
