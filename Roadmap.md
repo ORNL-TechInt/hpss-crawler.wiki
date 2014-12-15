@@ -34,24 +34,24 @@ FUTURES
 
  - [-] init.d support for hpssic
 
- - [-] Command for copying checksum (cv copy_checksums) s stored in UDA
-   into HPSSIC database.
+ - [-] Command for copying checksums stored in UDA
+   into HPSSIC database. (cv copy_checksums)
 
- - [-] Document the exception limit config parameters
+ - [-] Document the exception limit (xlim_*) config parameters
 
  - [-] Document how quiet_time works and is specified
 
  - [-] Document (in sample config, refman, and uguide) that trailing comments in
    config file cause breakage
 
- - [-] Support hpssic logging to syslog rather than to a dedicated file
-
- - [-] Support hpssic test logging to syslog?
+ - [-] Support hpssic logging to syslog rather than or in addition to
+   to logging to a dedicated file
 
  - [-] tcc interactive needs to support querying file objects 1) by nsobject id
    range, 2) by date range (creation, mod, access), 3) by path
 
- - [-] Interactive alert generation
+ - [-] Interactive alert generation. That is, there should be a way to
+   trigger an alert by typing a command at the shell command prompt.
 
  - [-] Generic alert generation, so each plugin can be configured to generate
    alerts or not
@@ -69,21 +69,15 @@ FUTURES
 
  - [+] proper memoization/caching where needed
 
- - [+] TCC uses the CrawlDBI interface for DB2
+ - [+] TCC uses the CrawlDBI interface for DB2 [fixed before 2014.1211
+   -- when was it?]
 
  - [+] Integration of nosetests and testhelp.LoggingTestSuite so that
-   tests are logged to crawl_test.log. (At this point, we are using
-   py.test in preference to nose, however, we have implemented test
-   logging so we are storing a record of test outcomes each time tests
-   are run.)
+   tests are logged to crawl_test.log. 
 
- - [+] 10: Document the operation and data used in Checkable.py:fdparse().
-
- - [+] 12: crawl.cfg.sample -- Document exitpath.
-
- - [+] 20.c: For CrawlDBI.DBI, when dbtype="hpss", also require dbname to be
-   specified. Allowed values will be "cfg" or "sub", which will be mapped to
-   "hcfg" and "hsubsys1" in the configuration.
+   At this point, we are using py.test in preference to nose. py.test
+   functionality makes it straight-forward and simple to implement
+   test logging.
 
  - [+] 47) In testhelp.py, deprecate expectVSgot() in favor of
           HelpedTestCase.expected() (however, expected() will need some beefing
@@ -91,12 +85,12 @@ FUTURES
 
 2014.1112
  - [+] 46) Comment LoggingTestSuite, and get test logging working. I think I may
-          be able to make test logging work by overriding TestResult.stopTest().
+           be able to make test logging work by overriding TestResult.stopTest().
 
-....Class LoggingTestSuite was superceded by functionality in py.test,
-....which made logging much simpler
+  Class LoggingTestSuite was superceded by functionality in py.test,
+  which made logging much simpler
 
-....[fixed in 2014.1112]
+  [fixed in 2014.1112]
 
 
 2014.1009
@@ -376,9 +370,10 @@ Code Review (2014.06) Recommendations
  - [+] 15) crawl.py (and other modules) use optparse. Python documentation
    says optparse is deprecated in favor of argparse as of Python 2.7.
 
-.....The reason for continuing to use optparse is because we want to stay
-.....compatible with Python 2.6 for now because it's still in heavy use.
-.....Python 2.6 is the one yum installs by default on our Linux boxes.
+   The reason for continuing to use optparse is because we want to
+   stay compatible with Python 2.6 for now because it's still in heavy
+   use. Python 2.6 is the one yum installs by default on our Linux
+   boxes.
 
  - [-] 16) crawl.py: piddir location should be in config file, not hardcoded.
 
@@ -503,10 +498,10 @@ Code Review (2014.06) Recommendations
  - [+] 46) Comment LoggingTestSuite, and get test logging working. I think I may
           be able to make test logging work by overriding TestResult.stopTest().
 
-....Class LoggingTestSuite was superceded by functionality in py.test,
-....which made logging much simpler
+   Class LoggingTestSuite was superceded by functionality in py.test,
+   which made logging much simpler
 
-....[fixed in 2014.1112]
+   [fixed in 2014.1112]
 
  - [+] 47) In testhelp.py, deprecate expectVSgot() in favor of
           HelpedTestCase.expected() (however, expected() will need some beefing
