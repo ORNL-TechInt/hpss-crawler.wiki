@@ -1,0 +1,39 @@
+The following is a description of LLNL's Data Integrity Verification Tool
+(DIVT). A plug-in designed to do the same sort of thing will be incorporated
+into HPSSIC.
+
+Tom,
+
+Here's the rundown on DIVT (Data Integrity Verification Tool.) I "own" DIVT
+now (someone else wrote it.) I set up DIVT cron jobs on a variety of machine
+and file system combinations. DIVT has often found problems with the source
+file system, and a few HPSS issues.
+
+The goal of DIVT is to transfer files into HPSS, read back the file and
+compare it to the original. 
+
+All of our COS's have disk cache, so DIVT waits for the file to migrate to
+tape (purges it from the disk cache), retrieves the file a second time and
+then compares it again. Files of various sizes are tested so that all the
+COS's are tested. Files are transferred to and from HPSS using the
+pftp_client. HSI is used to "monitor" the file being migrated to tape by
+repeatedly issuing "ls -lX" on the file.
+
+HTAR is also tested. DIVT uses the person's home directory as a source for
+HTAR. DIVT does not wait for the HTAR file to migrate to tape. The following
+are the HTAR task steps:
+    1) Create a TAR file of home directory on the test file system. (All the
+    following steps take place on the test file system)
+    2) Extract the members of the TAR file into source test directory
+    3) Create HTAR file using the source test directory
+    4) Extract the members of the HTAR file into sink test directory
+    5) Compare all the files in the source directory to the files in the sink
+    directory
+
+DIVT also has options to: force migrate a file, point at a specific COS, use
+test versions of clients (ftp, hsi, htar), and point at test HPSS.
+
+I think that pretty much explains what DIVT does. If something isn't clear or
+you have questions, feel free to ask. Hope that helps.
+
+-Alice
