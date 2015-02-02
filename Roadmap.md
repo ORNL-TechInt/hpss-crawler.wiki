@@ -27,10 +27,9 @@ FUTURES
 
  - [-] management dashboard: ability to issue queries
 
- - [-] Consolidated list of successful and failed operations (could be a view
-   across multiple tables).
-
  - [-] DIVT-style plugin
+
+
 
  - [-] init.d support for hpssic
 
@@ -60,6 +59,15 @@ FUTURES
    admin should be able to get report e-mails generated on their
    desired schedule. So Stan may want a daily report while Quinn may
    want one every hour.
+
+2015.0128
+
+ - [+] 16) crawl.py: piddir location should be in config file, not hardcoded.
+
+2015.0109
+
+ - [+] 25) Ensure all functions have a prolog describing what it does.
+   [fixed in 2015.0109]
 
 2014.1211
  - [+] cv: Add config option reset_access_time. If this is True, before
@@ -379,8 +387,6 @@ Code Review (2014.06) Recommendations
    use. Python 2.6 is the one yum installs by default on our Linux
    boxes.
 
- - [-] 16) crawl.py: piddir location should be in config file, not hardcoded.
-
  - [-] 17) sys._getframe() is used. Could it be replaced by using the Python
    inspect module?
 
@@ -439,8 +445,6 @@ Code Review (2014.06) Recommendations
           prepare step. This will allow the database to optimize the
           operation. This may apply to mysql and sqlite as well. [fixed in
           2014.0915]
-
- - [-] 25) Ensure all functions have a prolog describing what it does.
 
  - [-] 26) Remove hexstr(), hexstr_uq() from tcc_lib.py and make sure all the
         callers use the version in CrawlDBI.py
