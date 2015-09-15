@@ -12,9 +12,9 @@ Start work:
 
 Tag the release candidate
 
-  * git tag -a <version>.cN
-  * fetch from 'releases'
-  * test
+  * git tag -a hpssic.VERSION.cN
+  * make sdist
+  * ../config/hpssic_test.py -R $HOME/prj/hpssic/dev -B $HOME/prj/hpssic/dev/dist -b FEATURE -r hpssic-VERSION.cN
 
 If there are problems,
 
@@ -25,9 +25,10 @@ If everything is good, we're ready to release
 
   * git checkout master
   * git merge FEATURE
-  * git tag -a hpssic-VERSION
-  * fetch from releases
-  * test
+  * edit hpssic/version.py
+  * git commit -a (use release note for commit message)
+  * git tag -a hpssic.VERSION
+  * ../config/hpssic_test.py -R git@github.com:ORNL-TechInt/hpss-crawler.git -B https://github.com/ORNL-TechInt/hpss-crawler/archive -r hpssic.VERSION
 
 If everything is still good, we're ready to deploy
 
