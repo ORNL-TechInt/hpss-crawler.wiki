@@ -1,7 +1,8 @@
 Development Process
 -------------------
 
-master should always be production-ready.
+Branch master should always be production-ready.
+
 http://scottchacon.com/2011/08/31/github-flow.html
 
 Start work:
