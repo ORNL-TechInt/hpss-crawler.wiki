@@ -28,9 +28,16 @@ If everything is good, we're ready to release
   * edit hpssic/version.py
   * git commit -a (use release note for commit message)
   * git tag -a hpssic.VERSION
+  * git push
+  * git push --tag
   * ../config/hpssic_test.py -R git@github.com:ORNL-TechInt/hpss-crawler.git -B https://github.com/ORNL-TechInt/hpss-crawler/archive -r hpssic.VERSION
 
 If everything is still good, we're ready to deploy
 
   * cd hpss-crawler01:/opt/hpssic/prod
   * pip install https://github.com/ORNL-TechInt/hpss-crawler/archive/hpssic-VERSION.tar.gz
+
+Finally, clean up
+
+  * delete any candidate tags leading up to the new release
+  * delete the FEATURE branch to avoid future confusion
