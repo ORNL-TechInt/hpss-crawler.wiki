@@ -2,7 +2,7 @@ Development Process
 -------------------
 
 master should always be production-ready.
-
+http://scottchacon.com/2011/08/31/github-flow.html
 
 Start work:
 
@@ -27,8 +27,8 @@ If everything is good, we're ready to release
   * git merge FEATURE
   * edit hpssic/version.py
   * git commit -a (use release note for commit message)
-  * git tag -a hpssic.VERSION
   * git push
+  * git tag -a hpssic.VERSION
   * git push --tag
   * ../config/hpssic_test.py -R git@github.com:ORNL-TechInt/hpss-crawler.git -B https://github.com/ORNL-TechInt/hpss-crawler/archive -r hpssic.VERSION
 
