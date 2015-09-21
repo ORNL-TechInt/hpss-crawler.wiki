@@ -5,10 +5,13 @@ Branch master should always be production-ready.
 
 http://scottchacon.com/2011/08/31/github-flow.html
 
-Start work:
+Get ready:
 
   * git clone <URL>
   * git checkout -b FEATURE
+
+Start work:
+
   * make changes, test until code in feature is ready for release
 
 Tag the release candidate
@@ -19,8 +22,7 @@ Tag the release candidate
 
 If there are problems,
 
-  * make changes, test until code is ready for release
-  * go back to "Tag the release candidate"
+  * go back to "Start work"
 
 If everything is good, we're ready to release
 
@@ -29,16 +31,16 @@ If everything is good, we're ready to release
   * edit hpssic/version.py
   * git commit -a (use release note for commit message)
   * git push
+  * delete any candidate tags leading up to the new release
   * git tag -a hpssic.VERSION
   * git push --tag
   * ../config/hpssic_test.py -R git@github.com:ORNL-TechInt/hpss-crawler.git -B https://github.com/ORNL-TechInt/hpss-crawler/archive -r hpssic.VERSION
 
-If everything is still good, we're ready to deploy
+If everything is still good, we're ready to deploy, otherwise, back to "Start work"
 
   * cd hpss-crawler01:/opt/hpssic/prod
   * pip install https://github.com/ORNL-TechInt/hpss-crawler/archive/hpssic-VERSION.tar.gz
 
 Finally, clean up
 
-  * delete any candidate tags leading up to the new release
   * delete the FEATURE branch to avoid future confusion
