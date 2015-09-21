@@ -14,8 +14,9 @@ Start work:
 
   * make changes, test until code in feature is ready for release
 
-Tag the release candidate
+Prepare a release candidate
 
+  * edit hpssic/version.py and set version to VERSION.cN
   * git tag -a hpssic.VERSION.cN
   * make sdist
   * ../config/hpssic_test.py -R $HOME/prj/hpssic/dev -B $HOME/prj/hpssic/dev/dist -b FEATURE -r hpssic-VERSION.cN
